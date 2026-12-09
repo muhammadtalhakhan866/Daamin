@@ -5,7 +5,7 @@ const crypto = require('crypto');
 
 const COOKIE = 'daamin_admin';
 const MAX_AGE = 60 * 60 * 12; /* a login lasts 12 hours */
-const MAX_PHOTOS = 10;        /* pictures allowed per project album */
+const MAX_PHOTOS = 30;        /* pictures allowed per project album */
 
 /* The session key is derived from the admin password itself, so there is one secret to manage
    and changing the password signs every existing session out. */

@@ -107,7 +107,7 @@
   <script type="module">
     import { upload } from './blob-client.js';
 
-    const MAX = 10;                                   /* pictures per project album */
+    const MAX = 30;                                   /* pictures per project album */
     const WRITE = { 'X-Requested-With': 'daamin-admin' };
     const app = document.getElementById('app');
 
@@ -196,6 +196,8 @@
     }
 
     const picking = new Set(); /* pictures whose date is being chosen by hand */
+    /* Pictures are tracked by position, so any change in order or count clears the marks for that album. */
+    const forgetPicking = (id) => { for (const k of Array.from(picking)) if (k.startsWith(id + '-')) picking.delete(k); };
     const galleryKey = (list) => list.map((p) => p.l + '@' + (p.t || '')).join('|');
     const MAX_GAL = 40;
     const pkey = (p) => p.l + '@' + (p.d || '');
@@ -287,7 +289,8 @@
           const small = await resizeTo(list[i], 720, 0.78);
           const l = await pushUpload('projects/' + id + '/' + stamp + '.jpg', large, { contentType: 'image/jpeg' });
           const s = await pushUpload('projects/' + id + '/' + stamp + '-s.jpg', small, { contentType: 'image/jpeg' });
-          state.projects[id].push({ l: l.url, s: s.url, d: today() });
+          forgetPicking(id);
+          state.projects[id].splice(i, 0, { l: l.url, s: s.url, d: today() });
           render();
         }
         state.banner = skipped > 0 ? 'Only ' + room + ' fit (the limit is ' + MAX + '); ' + skipped + ' were left out.' : '';
@@ -299,12 +302,12 @@
       const list = state.projects[id], j = i + by;
       if (j < 0 || j >= list.length) return;
       [list[i], list[j]] = [list[j], list[i]];
-      render();
+      forgetPicking(id); render();
     }
-    function makeCover(id, i) { const [p] = state.projects[id].splice(i, 1); state.projects[id].unshift(p); render(); }
+    function makeCover(id, i) { const [p] = state.projects[id].splice(i, 1); state.projects[id].unshift(p); forgetPicking(id); render(); }
     function removePhoto(id, i) {
       if (state.projects[id].length < 2 && !state.addedIds.includes(id)) { state.banner = 'A project needs at least one picture. Add another before removing this one.'; render(); return; }
-      state.projects[id].splice(i, 1); render();
+      state.projects[id].splice(i, 1); forgetPicking(id); render();
     }
 
     /* ---------- videos ---------- */
@@ -521,7 +524,7 @@
           const small = await resizeTo(list[i], 720, 0.78);
           const l = await pushUpload('gallery/' + key + '/' + stamp + '.jpg', large, { contentType: 'image/jpeg' });
           const sm = await pushUpload('gallery/' + key + '/' + stamp + '-s.jpg', small, { contentType: 'image/jpeg' });
-          state.gallery[key].unshift({ l: l.url, s: sm.url, t: '' });
+          state.gallery[key].splice(i, 0, { l: l.url, s: sm.url, t: '' });
           render();
         }
         state.banner = skipped > 0 ? 'Only ' + room + ' fit (the limit is ' + MAX_GAL + '); ' + skipped + ' were left out.' : '';

@@ -1,7 +1,7 @@
 # Admin page: one-time setup
 
 The admin page lives at **https://daamin.vercel.app/admin/** (it is not linked from the site).
-From there you can change the pictures in each project album (up to 10 each) and the three
+From there you can change the pictures in each project album (up to 30 each) and the three
 featured videos, their thumbnails, titles and descriptions.
 
 ## Before it will let you in: set the password (once)
@@ -33,7 +33,7 @@ To change the password later, edit the variable and redeploy. Everyone is signed
   again with **Remove project**; the projects the site shipped with can be edited but not deleted.
 - **Project pictures:** add pictures (JPG, PNG or WebP; they are resized in your browser first),
   reorder with the arrows, make one the cover with the star, remove with the cross.
-  Each album holds at most 10. The first picture is the cover shown on the project tile.
+  Each album holds at most 30. New pictures are added at the front, so the newest becomes the cover; use the star or arrows to change that. The first picture is the cover shown on the project tile.
   Every picture has a date menu under it: **Today's date**, **Choose a date**, or **Don't show a date**.
   New uploads start on today's date. On the site the first picture's date slides in on the project tile when
   the mouse is over it, and the opened album shows it at the bottom right ("Updated 3 days ago" for the first week, the exact date after that).
